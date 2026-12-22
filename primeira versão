@@ -1,0 +1,53 @@
+import random
+
+def pedir_palpite():
+    while True:
+        try:
+            n = int(input("Escolha um número de 1 a 10: "))
+            if 1 <= n <= 10:
+                return n
+            print("Número fora do intervalo.")
+        except ValueError:
+            print("Digite um número válido.")
+
+def main():
+    print("=== APOSTA ===")
+    print("Sorteamos um número de 1 a 10. Quem chegar mais perto ganha o ponto.")
+
+    rodadas = 5
+    pontos_jogador = 0
+    pontos_maquina = 0
+
+    for r in range(1, rodadas + 1):
+        print(f"\n--- Rodada {r} ---")
+        palpite_jogador = pedir_palpite()
+        palpite_maquina = random.randint(1, 10)
+        sorteado = random.randint(1, 10)
+
+        print(f"Você escolheu {palpite_jogador} | A máquina escolheu {palpite_maquina}")
+        print(f"Número sorteado: {sorteado}")
+
+        dist_jogador = abs(sorteado - palpite_jogador)
+        dist_maquina = abs(sorteado - palpite_maquina)
+
+        if dist_jogador < dist_maquina:
+            pontos_jogador += 1
+            print("Você ganhou a rodada!")
+        elif dist_maquina < dist_jogador:
+            pontos_maquina += 1
+            print("A máquina ganhou a rodada!")
+        else:
+            print("Empate na rodada!")
+
+        print(f"Placar: Você {pontos_jogador} x {pontos_maquina} Máquina")
+
+    print("\n=== RESULTADO FINAL ===")
+    if pontos_jogador > pontos_maquina:
+        print("Parabéns, você venceu!")
+    elif pontos_maquina > pontos_jogador:
+        print("A máquina venceu desta vez.")
+    else:
+        print("Deu empate!")
+
+if __name__ == "__main__":
+    main()
