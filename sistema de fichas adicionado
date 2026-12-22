@@ -1,0 +1,48 @@
+import random
+
+FICHAS_INICIAIS = 20
+CUSTO_DERROTA = 3
+
+def ler_palpite():
+    while True:
+        try:
+            n = int(input("Digite o seu número (1 a 10): "))
+            if 1 <= n <= 10:
+                return n
+            print("Número fora do intervalo.")
+        except ValueError:
+            print("Digite um número válido.")
+
+def main():
+    print("=== APOSTA ===")
+    print(f"Você começa com {FICHAS_INICIAIS} fichas. Cada derrota custa {CUSTO_DERROTA} fichas.")
+
+    fichas = FICHAS_INICIAIS
+    partida = 0
+
+    while fichas > 0:
+        partida += 1
+        print(f"\n--- Partida {partida} | Fichas: {fichas} ---")
+
+        resposta = input("Pressione ENTER para jogar ou digite 's' para sair: ").strip().lower()
+        if resposta == "s":
+            break
+
+        numero_maquina = random.randint(1, 10)
+        palpite = ler_palpite()
+
+        if palpite == numero_maquina:
+            print(f"O número da máquina era {numero_maquina}. Você GANHOU! Fichas mantidas: {fichas}")
+        else:
+            fichas -= CUSTO_DERROTA
+            if fichas < 0:
+                fichas = 0
+            print(f"O número da máquina era {numero_maquina}. Você PERDEU {CUSTO_DERROTA} fichas.")
+            print(f"Fichas restantes: {fichas}")
+
+    print(f"\nFim de jogo. Você terminou com {fichas} fichas.")
+    if fichas == 0:
+        print("Suas fichas acabaram. Até a próxima!")
+
+if __name__ == "__main__":
+    main()
