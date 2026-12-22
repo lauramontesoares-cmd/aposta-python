@@ -1,0 +1,25 @@
+import random
+
+def main():
+    print("=== APOSTA: VOCÊ x MÁQUINA ===")
+    print("A máquina escolheu um número de 1 a 10.")
+    print("Se você acertar, ganha. Se não, perde.")
+
+    numero_maquina = random.randint(1, 10)
+
+    while True:
+        try:
+            palpite = int(input("\nDigite o seu número (1 a 10): "))
+            if 1 <= palpite <= 10:
+                break
+            print("Número fora do intervalo.")
+        except ValueError:
+            print("Digite um número válido.")
+
+    if palpite == numero_maquina:
+        print(f"\nO número da máquina era {numero_maquina}. Você GANHOU!")
+    else:
+        print(f"\nO número da máquina era {numero_maquina}. Você PERDEU!")
+
+if __name__ == "__main__":
+    main()
